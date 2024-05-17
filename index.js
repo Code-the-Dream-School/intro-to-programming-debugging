@@ -17,7 +17,7 @@ let maxNumberOfAttempts = 5;
 // > getRandomNumber(1, 50)
 // <- 32
 // > getRandomNumber(1, 50)
-// <- 11
+// <- 1
 function getRandomNumber(min, max) {
   return Math.floor(Math.random() * (max - min)) + min;
 }
