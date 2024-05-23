@@ -6,18 +6,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link href="index.css" rel="stylesheet" />
     <title>Number Guesser</title>
+    <link rel="icon" href="data:," /> <!-- This line suppresses the favicon request -->
   </head>
+
   <body>
     <main>
+      <!-- Title -->
       <h1>Guessing Game</h1>
       <p>
         I'm thinking of a number from 1 to 99! Can you guess it in 5 tries or
         less?
       </p>
+
       <div>
         <input type="number" id="guess" min="1" max="99" />
         <button id="submit">Submit Guess</button>
       </div>
+
       <div>
         <p class="message" id="number-of-guesses"></p>
         <p class="message" id="too-high">You guessed too high. Try again.</p>
@@ -30,8 +35,12 @@
           Would you like to play again?
         </p>
       </div>
+
+      <!-- Buttom resets to clear input -->
       <button id="reset">Reset</button>
     </main>
+<!-- scrip to JS -->
     <script src="index.js"></script>
   </body>
+
 </html>
