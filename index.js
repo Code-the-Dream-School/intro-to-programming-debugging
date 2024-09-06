@@ -21,13 +21,14 @@ function checkGuess() {
   const guess = parseInt(guessInput.value, 10);
   console.log(guess);
 
+  resetButton.style.display = '';
+
   if (isNaN(guess) || guess < 1 || guess > 9) {
     alert("Please enter a valid number between 1 and 9!");
     return;
   }
 
   attempts++;
-  console.log('attempts: ' + attempts);
 
   if (guess === targetNumber) {
     console.log("Correct guess!");
@@ -37,22 +38,26 @@ function checkGuess() {
 
     submitButton.disabled = true;
     guessInput.disabled = true;
-    resetButton.style.display = '';
 
-    numberOfGuessesMessage.innerHTML = '';
     maxGuessesMessage.innerHTML = '';
     tooHighMessage.innerHTML = '';
     tooLowMessage.innerHTML = '';
+
     return; 
   }
 
   if (attempts === maxNumberOfAttempts) {
-    console.log('Reached max attempts');
+
     maxGuessesMessage.innerHTML = "You reached the max number of guesses";
     submitButton.disabled = true;
     guessInput.disabled = true;
     resetButton.style.display = '';
+    tooHighMessage.innerHTML = '';
+    tooLowMessage.innerHTML = '';
+    numberOfGuessesMessage.innerHTML = '';
+    
   } else {
+
     const remainingAttempts = maxNumberOfAttempts - attempts;
     numberOfGuessesMessage.innerHTML = `You guessed ${guess}. <br> ${remainingAttempts} guesses remaining`;
 
@@ -80,6 +85,7 @@ function Reset() {
 
 function setup() {
   targetNumber = getRandomNumber(1, 10);
+  console.log(targetNumber);
   attempts = 0;
   Reset();
 }
