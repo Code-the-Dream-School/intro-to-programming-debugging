@@ -21,20 +21,36 @@ function checkAttempts() {
     maxGuessesMessage.style.display = "You reached the max number of guesses";
     submitButton.disabled = true;
     guessInput.disabled = true;
-    resetButton.disabled = false;
+    resetButton.style.display = '';
+  }
+  if(attempts === 0)
+  {
+    submitButton.disabled = false;
+    guessInput.disabled = false;
+    resetButton.style.display = 'none';
+  }
+  else{
+    submitButton.disabled = false;
+    guessInput.disabled = false;
+    resetButton.style.display = '';
   }
 };
 
 function checkGuess(guessInput) {
   // Get value from guess input element
-  const guess = parseInt(guessInput.value, 10);
+  submitButton.addEventListener('click', function(){
+    
+    const guess = parseInt(guessInput.value, 10);
+    console.log(guess);
 
+  });
 
     if(isNaN(guess) || guess < 1 || guess > 99)
     {
       alert("Put valid number!");
       return;
     }
+
   else{
 
   if (guess === targetNumber) {
@@ -60,6 +76,7 @@ function checkGuess(guessInput) {
 
     numberOfGuessesMessage.style.display = '';
     numberOfGuessesMessage.innerHTML = `You guessed ${guess}. <br> ${remainingAttempts} guesses remaining`;
+    resetButton.style.display = "";
   }
 
   }
@@ -75,7 +92,7 @@ function setup() {
   // Enable the input and submit button
   submitButton.disabeld = false;
   guessInput.disabled = false;
-  resetButton.style.display = 'none';
+  
 };
 
 submitButton.addEventListener('click', checkGuess);
