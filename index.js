@@ -8,7 +8,7 @@ const maxGuessesMessage = document.getElementById('max-guesses');
 const numberOfGuessesMessage = document.getElementById('number-of-guesses');
 const correctMessage = document.getElementById('correct');
 
-let targetNumber;
+let targetNumber = 15;
 let attempts = 0;
 const maxNumberOfAttempts = 5;
 
