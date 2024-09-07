@@ -70,7 +70,7 @@ function hideAllMessages() {
 function setup() {
   // Get random number
   targetNumber = getRandomNumber(1, 100);
-  console.log(`target number: ${targetNumber}`);
+  console.log(targetNumber);
 
   // Reset number of attempts
   attempts = 0;
