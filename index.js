@@ -74,7 +74,7 @@ function setup() {
   console.log(`target number: ${targetNumber}`);
 
   // Reset number of attempts
-  maxNumberOfAttempts = 0;
+  maxNumberOfAttempts = 9;
 
   // Enable the input and submit button
   submitButton.disabeld = false;
