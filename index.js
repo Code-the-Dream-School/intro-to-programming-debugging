@@ -29,7 +29,7 @@ function checkGuess() {
   if (guess < 1) {
     numberOfGuessesMessage.style.display = '';
     numberOfGuessesMessage.innerHTML = "You entered a number lower than 1, enter a number from 1 to 99.";
-    return ;
+    return;
   }  
   if (guess > 99) {
     numberOfGuessesMessage.style.display = '';
