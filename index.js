@@ -25,9 +25,22 @@ function getRandomNumber(min, max) {
 function checkGuess() {
   // Get value from guess input element
   const guess = parseInt(guessInput.value, 10);
-  attempts = attempts + 1;
+  // Empty input not accepted. Further code not executed
+  if (guessInput.value === '') { 
+    alert('You must enter a number!');
+    return;
+  }
 
+  attempts = attempts + 1;
   hideAllMessages();
+
+  // removed an extra '=' sign in the condition
+  // used maxGuessesMessage, which was not used at all
+  if (attempts === maxNumberOfAttempts) {
+    submitButton.disabled = true;
+    guessInput.disabled = true;
+    maxGuessesMessage.style.display = '';
+  }
 
   if (guess === targetNumber) {
     numberOfGuessesMessage.style.display = '';
@@ -39,45 +52,43 @@ function checkGuess() {
     guessInput.disabled = true;
   }
 
-  if (guess !== targetNumber) {
-    if (guess < targetNumber) {
+  //Both times 'tooLowMessage' was used, fixed 
+    else if (guess < targetNumber) {
       tooLowMessage.style.display = '';
     } else {
-      tooLowMessage.style.display = '';
+      tooHighMessage.style.display = '';
     }
 
     const remainingAttempts = maxNumberOfAttempts - attempts;
 
     numberOfGuessesMessage.style.display = '';
     numberOfGuessesMessage.innerHTML = `You guessed ${guess}. <br> ${remainingAttempts} guesses remaining`;
-  }
-
-  if (attempts ==== maxNumberOfAttempts) {
-    submitButton.disabled = true;
-    guessInput.disabled = true;
-  }
 
   guessInput.value = '';
 
   resetButton.style.display = '';
 }
 
+// elementIndex <= messages.length led to an error, removed the '=' sign
 function hideAllMessages() {
-  for (let elementIndex = 0; elementIndex <= messages.length; elementIndex++) {
+  for (let elementIndex = 0; elementIndex < messages.length; elementIndex++) {
     messages[elementIndex].style.display = 'none';
   }
 }
 
-funtion setup() {
+//fixed a typo
+function setup() {
   // Get random number
   targetNumber = getRandomNumber(1, 100);
   console.log(`target number: ${targetNumber}`);
 
   // Reset number of attempts
-  maxNumberOfAttempts = 0;
+  // const maxNumberOfAttempts was used instead of variable attempts
+  attempts = 0;
 
   // Enable the input and submit button
-  submitButton.disabeld = false;
+  //fixed a typo
+  submitButton.disabled = false;
   guessInput.disabled = false;
 
   hideAllMessages();
