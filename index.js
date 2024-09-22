@@ -44,7 +44,7 @@ function checkGuess() {
     if (guess < targetNumber) {
       tooLowMessage.style.display = '';
     } else {
-//BUG 6: changed tooHigh to tooHigh;
+//BUG 6: changed tooLow to tooHigh;
       tooHighMessage.style.display = '';
     }
 
@@ -77,6 +77,7 @@ function setup() {
 
   // Reset number of attempts
   //BUG 4: change 0 to 5
+  attempts = 0;
   maxNumberOfAttempts = 5;
 
   // Enable the input and submit button
