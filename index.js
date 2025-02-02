@@ -43,7 +43,8 @@ function checkGuess() {
     if (guess < targetNumber) {
       tooLowMessage.style.display = '';
     } else {
-      tooLowMessage.style.display = '';
+      // fix fifth bug
+      tooHighMessage.style.display = '';
     }
 
     const remainingAttempts = maxNumberOfAttempts - attempts;
@@ -51,8 +52,8 @@ function checkGuess() {
     numberOfGuessesMessage.style.display = '';
     numberOfGuessesMessage.innerHTML = `You guessed ${guess}. <br> ${remainingAttempts} guesses remaining`;
   }
-
-  if (attempts ==== maxNumberOfAttempts) {
+// fix first bug
+  if (attempts === maxNumberOfAttempts) {
     submitButton.disabled = true;
     guessInput.disabled = true;
   }
@@ -61,23 +62,32 @@ function checkGuess() {
 
   resetButton.style.display = '';
 }
-
+// fix fourth, seventh, and eighth bugs
 function hideAllMessages() {
-  for (let elementIndex = 0; elementIndex <= messages.length; elementIndex++) {
-    messages[elementIndex].style.display = 'none';
+  const messageArray = Array.from(messages);
+  for (let elementIndex = 0; elementIndex < messageArray.length; elementIndex++) {
+    messageArray[elementIndex].style.display = 'none';
+    console.log(`message number: ${messageArray[elementIndex]}`);
   }
 }
-
-funtion setup() {
+// function hideAllMessages() {
+//   const messageArray = Array.from(messages); // Convert HTMLCollection to an array
+//   for (let i = 0; i < messageArray.length; i++) {
+//     messageArray[i].style.display = 'none';
+//   }
+// }
+// fix second bug
+function setup() {
   // Get random number
   targetNumber = getRandomNumber(1, 100);
   console.log(`target number: ${targetNumber}`);
 
   // Reset number of attempts
-  maxNumberOfAttempts = 0;
-
+  // fix third bug
+     attempts = 0
   // Enable the input and submit button
-  submitButton.disabeld = false;
+  // fix sixth bug
+  submitButton.disabled = false;
   guessInput.disabled = false;
 
   hideAllMessages();
