@@ -1,3 +1,4 @@
+// References from index.html
 const guessInput = document.getElementById('guess');
 const submitButton = document.getElementById('submit');
 const resetButton = document.getElementById('reset');
@@ -8,9 +9,10 @@ const maxGuessesMessage = document.getElementById('max-guesses');
 const numberOfGuessesMessage = document.getElementById('number-of-guesses');
 const correctMessage = document.getElementById('correct');
 
+// Variables
 let targetNumber;
 let attempts = 0;
-const maxNumberOfAttempts = 5;
+let maxNumberOfAttempts = 5; // Was set to constant value -- fixed to let because it needs to change over time
 
 // Returns a random number from min (inclusive) to max (exclusive)
 // Usage:
@@ -43,7 +45,7 @@ function checkGuess() {
     if (guess < targetNumber) {
       tooLowMessage.style.display = '';
     } else {
-      tooLowMessage.style.display = '';
+      tooHighMessage.style.display = ''; //It always displayed tooLow, because this was set to "tooLowMessage" -- fixed to tooHighMessage
     }
 
     const remainingAttempts = maxNumberOfAttempts - attempts;
@@ -51,10 +53,11 @@ function checkGuess() {
     numberOfGuessesMessage.style.display = '';
     numberOfGuessesMessage.innerHTML = `You guessed ${guess}. <br> ${remainingAttempts} guesses remaining`;
   }
-
-  if (attempts ==== maxNumberOfAttempts) {
+  // There were too many equal signs - Changed it to "===" 
+  if (attempts === maxNumberOfAttempts) {
     submitButton.disabled = true;
     guessInput.disabled = true;
+    maxGuessesMessage.style.display = ''; //Missing prompt saying that you used all your attemps
   }
 
   guessInput.value = '';
@@ -63,21 +66,22 @@ function checkGuess() {
 }
 
 function hideAllMessages() {
-  for (let elementIndex = 0; elementIndex <= messages.length; elementIndex++) {
+  for (let elementIndex = 0; elementIndex < messages.length; elementIndex++) { //Was put as "<=" when it has to be "<" -- Fixed
     messages[elementIndex].style.display = 'none';
   }
 }
 
-funtion setup() {
+//A function to have the program set up
+function setup() { // Typo on Function -- fixed typo
   // Get random number
   targetNumber = getRandomNumber(1, 100);
   console.log(`target number: ${targetNumber}`);
 
   // Reset number of attempts
-  maxNumberOfAttempts = 0;
+  attempts = 0; //This is wrong, what we are setting to 0 should be the attemps -- Fixed
 
   // Enable the input and submit button
-  submitButton.disabeld = false;
+  submitButton.disabled = false; //Typo saying "disabeld" -- fixed to disabled
   guessInput.disabled = false;
 
   hideAllMessages();
