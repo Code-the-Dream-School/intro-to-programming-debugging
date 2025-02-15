@@ -43,7 +43,7 @@ function checkGuess() {
     if (guess < targetNumber) {
       tooLowMessage.style.display = '';
     } else {
-      tooLowMessage.style.display = '';
+      tooHighMessage.style.display = '';   // changed to tooHigh //  
     }
 
     const remainingAttempts = maxNumberOfAttempts - attempts;
@@ -52,7 +52,7 @@ function checkGuess() {
     numberOfGuessesMessage.innerHTML = `You guessed ${guess}. <br> ${remainingAttempts} guesses remaining`;
   }
 
-  if (attempts ==== maxNumberOfAttempts) {
+  if (attempts === maxNumberOfAttempts) {      // should be === not == //
     submitButton.disabled = true;
     guessInput.disabled = true;
   }
@@ -62,22 +62,22 @@ function checkGuess() {
   resetButton.style.display = '';
 }
 
-function hideAllMessages() {
-  for (let elementIndex = 0; elementIndex <= messages.length; elementIndex++) {
+function hideAllMessages() {    
+  for (let elementIndex = 0; elementIndex < messages.length; elementIndex++) {     // changes messages.length from <= to < //
     messages[elementIndex].style.display = 'none';
   }
 }
 
-funtion setup() {
+function setup() {      // function was misspelled //
   // Get random number
   targetNumber = getRandomNumber(1, 100);
   console.log(`target number: ${targetNumber}`);
 
   // Reset number of attempts
-  maxNumberOfAttempts = 0;
+  attempts = 0;    // changed to attempts = 0; //
 
   // Enable the input and submit button
-  submitButton.disabeld = false;
+  submitButton.disabled = false;    // disabled was misspelled //
   guessInput.disabled = false;
 
   hideAllMessages();
@@ -88,3 +88,4 @@ submitButton.addEventListener('click', checkGuess);
 resetButton.addEventListener('click', setup);
 
 setup();
+
