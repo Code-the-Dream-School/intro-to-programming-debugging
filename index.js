@@ -8,83 +8,99 @@ const maxGuessesMessage = document.getElementById('max-guesses');
 const numberOfGuessesMessage = document.getElementById('number-of-guesses');
 const correctMessage = document.getElementById('correct');
 
-let targetNumber;
-let attempts = 0;
-const maxNumberOfAttempts = 5;
+// game variables
+let targetNumber;     //random number to guess
+let attempts = 0;     //count of attempts made
+const maxNumberOfAttempts = 5; // limit to 5 tries
 
-// Returns a random number from min (inclusive) to max (exclusive)
-// Usage:
-// > getRandomNumber(1, 50)
-// <- 32
-// > getRandomNumber(1, 50)
-// <- 11
+// function to get a random number between min and max
 function getRandomNumber(min, max) {
-  return Math.floor(Math.random() * (max - min)) + min;
+  return Math.floor(Math.random() * (max - min)) + min; // will return 1-99
 }
 
-function checkGuess() {
-  // Get value from guess input element
+//main function that checks the user's guess
+function checkGuess(event) {
+  event.preventDefault();
   const guess = parseInt(guessInput.value, 10);
-  attempts = attempts + 1;
 
-  hideAllMessages();
+  console.log("User guessed:", guess);
+  console.log("Target number is:", targetNumber);
+  console.log("Attempts so far:", attempts);
 
-  if (guess === targetNumber) {
-    numberOfGuessesMessage.style.display = '';
-    numberOfGuessesMessage.innerHTML = `You made ${attempts} guesses`;
-
-    correctMessage.style.display = '';
-
-    submitButton.disabled = true;
-    guessInput.disabled = true;
+  // ! Input validation
+  if (guess < 1 || guess > 99 || isNaN(guess)) {
+    alert('Please enter a number between 1 and 99.');
+    guessInput.value = '';
+    return;
   }
 
-  if (guess !== targetNumber) {
+  // Increase attempt count and hide previous message
+  attempts += 1;
+  hideAllMessages();
+
+// correct guess
+  if (guess === targetNumber) {
+    numberOfGuessesMessage.style.display = '';
+    numberOfGuessesMessage.innerHTML = `You made ${attempts} guess${attempts === 1 ? '' : 'es'}.`;
+    
+
+    correctMessage.style.display = '';
+    submitButton.disabled = true;
+    guessInput.disabled = true;
+
+
+  } else {
     if (guess < targetNumber) {
       tooLowMessage.style.display = '';
     } else {
-      tooLowMessage.style.display = '';
+      tooHighMessage.style.display = '';
     }
 
+    
+    // show remaining attempts
     const remainingAttempts = maxNumberOfAttempts - attempts;
-
     numberOfGuessesMessage.style.display = '';
-    numberOfGuessesMessage.innerHTML = `You guessed ${guess}. <br> ${remainingAttempts} guesses remaining`;
+    numberOfGuessesMessage.innerHTML = `You guessed ${guess}. <br> ${remainingAttempts} guess${remainingAttempts === 1 ? '' : 'es'} remaining`;
+
+    // out of guesses
+    if (attempts === maxNumberOfAttempts) {
+      maxGuessesMessage.style.display = '';
+      submitButton.disabled = true;
+      guessInput.disabled = true;
+    }
   }
 
-  if (attempts ==== maxNumberOfAttempts) {
-    submitButton.disabled = true;
-    guessInput.disabled = true;
-  }
-
+  // clear the input and show reset button
   guessInput.value = '';
-
   resetButton.style.display = '';
 }
 
+// utility function to hide all message elements
 function hideAllMessages() {
-  for (let elementIndex = 0; elementIndex <= messages.length; elementIndex++) {
-    messages[elementIndex].style.display = 'none';
+  for (let i = 0; i < messages.length; i++) {
+    messages[i].style.display = 'none';
   }
 }
 
-funtion setup() {
-  // Get random number
+// set up the game(also used reset)
+function setup() {
   targetNumber = getRandomNumber(1, 100);
-  console.log(`target number: ${targetNumber}`);
-
-  // Reset number of attempts
-  maxNumberOfAttempts = 0;
-
-  // Enable the input and submit button
-  submitButton.disabeld = false;
+  console.log(`Game started — target number is: ${targetNumber}`);
+  attempts = 0;
+  submitButton.disabled = false;
   guessInput.disabled = false;
-
+  guessInput.value = '';
+  guessInput.focus();
   hideAllMessages();
   resetButton.style.display = 'none';
 }
 
-submitButton.addEventListener('click', checkGuess);
+// hooking up button to actions
+const form = document.querySelector('form'); // find form element
+form.addEventListener('submit', checkGuess); // call chekGuess when the form is summitted
 resetButton.addEventListener('click', setup);
 
+// start the game on page loads
 setup();
+
+
