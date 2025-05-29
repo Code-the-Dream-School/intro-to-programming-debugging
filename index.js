@@ -1,3 +1,4 @@
+// HTML elements
 const guessInput = document.getElementById('guess');
 const submitButton = document.getElementById('submit');
 const resetButton = document.getElementById('reset');
@@ -27,10 +28,9 @@ function checkGuess() {
   const guess = parseInt(guessInput.value, 10);
   attempts = attempts + 1;
 
-  hideAllMessages();
-
+  // Output if guess is correct
   if (guess === targetNumber) {
-    numberOfGuessesMessage.style.display = '';
+    numberOfGuessesMessage.style.display = 'block';
     numberOfGuessesMessage.innerHTML = `You made ${attempts} guesses`;
 
     correctMessage.style.display = '';
@@ -39,11 +39,15 @@ function checkGuess() {
     guessInput.disabled = true;
   }
 
+  // Output if guess is incorrect
   if (guess !== targetNumber) {
+    // Guess too low
     if (guess < targetNumber) {
       tooLowMessage.style.display = '';
-    } else {
-      tooLowMessage.style.display = '';
+    }
+    // Guess too high
+    else if (guess > targetNumber) {
+      tooHighMessage.style.display = '';
     }
 
     const remainingAttempts = maxNumberOfAttempts - attempts;
@@ -52,7 +56,8 @@ function checkGuess() {
     numberOfGuessesMessage.innerHTML = `You guessed ${guess}. <br> ${remainingAttempts} guesses remaining`;
   }
 
-  if (attempts ==== maxNumberOfAttempts) {
+
+  if (attempts === maxNumberOfAttempts) {
     submitButton.disabled = true;
     guessInput.disabled = true;
   }
@@ -62,19 +67,28 @@ function checkGuess() {
   resetButton.style.display = '';
 }
 
+// Hides messages when guess attempts is 0 
 function hideAllMessages() {
-  for (let elementIndex = 0; elementIndex <= messages.length; elementIndex++) {
+  for (let elementIndex = 0; elementIndex <= maxNumberOfAttempts; elementIndex++) {
+
+    // TODO: Type error msg in console. Find out what it means b/c it doesn't seem to be interfering at a surface level
     messages[elementIndex].style.display = 'none';
   }
 }
 
-funtion setup() {
+// Reset number of attempts function. Alernatively,at value initialization, const can be changed to let 
+function resetAttempts() {
+  let maxNumberOfAttemptsReset = maxNumberOfAttempts;
+  return maxNumberOfAttemptsReset = 0;
+}
+
+function setup() {
   // Get random number
   targetNumber = getRandomNumber(1, 100);
   console.log(`target number: ${targetNumber}`);
 
-  // Reset number of attempts
-  maxNumberOfAttempts = 0;
+  // Reset number of attempts 
+  resetAttempts();
 
   // Enable the input and submit button
   submitButton.disabeld = false;
@@ -88,3 +102,4 @@ submitButton.addEventListener('click', checkGuess);
 resetButton.addEventListener('click', setup);
 
 setup();
+
