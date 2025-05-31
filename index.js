@@ -19,12 +19,20 @@ const maxNumberOfAttempts = 5;
 // > getRandomNumber(1, 50)
 // <- 11
 function getRandomNumber(min, max) {
-  return Math.floor(Math.random() * (max - min)) + min;
+  return Math.floor(Math.random() * (max - min)) + min; 
 }
 
 function checkGuess() {
   // Get value from guess input element
   const guess = parseInt(guessInput.value, 10);
+
+  if (isNaN(guess) || guess < 1 || guess > 99) {
+      hideAllMessages();
+      numberOfGuessesMessage.style.display = '';
+      numberOfGuessesMessage.innerHTML = `Enter a number between 1 and 99.`;
+      return;
+  }
+
   attempts = attempts + 1;
 
   hideAllMessages();
@@ -38,23 +46,22 @@ function checkGuess() {
     submitButton.disabled = true;
     guessInput.disabled = true;
   }
-
-  if (guess !== targetNumber) {
+  else {
     if (guess < targetNumber) {
       tooLowMessage.style.display = '';
     } else {
-      tooLowMessage.style.display = '';
+      tooHighMessage.style.display = '';
     }
 
     const remainingAttempts = maxNumberOfAttempts - attempts;
 
     numberOfGuessesMessage.style.display = '';
     numberOfGuessesMessage.innerHTML = `You guessed ${guess}. <br> ${remainingAttempts} guesses remaining`;
-  }
 
-  if (attempts ==== maxNumberOfAttempts) {
-    submitButton.disabled = true;
-    guessInput.disabled = true;
+    if (attempts === maxNumberOfAttempts) {
+        submitButton.disabled = true;
+        guessInput.disabled = true;
+    }
   }
 
   guessInput.value = '';
@@ -63,21 +70,22 @@ function checkGuess() {
 }
 
 function hideAllMessages() {
-  for (let elementIndex = 0; elementIndex <= messages.length; elementIndex++) {
+  for (let elementIndex = 0; elementIndex < messages.length; elementIndex++) {
     messages[elementIndex].style.display = 'none';
   }
 }
 
-funtion setup() {
+function setup() {
   // Get random number
   targetNumber = getRandomNumber(1, 100);
   console.log(`target number: ${targetNumber}`);
 
   // Reset number of attempts
-  maxNumberOfAttempts = 0;
+  attempts = 0;
 
   // Enable the input and submit button
-  submitButton.disabeld = false;
+  submitButton.disabled = false;
+
   guessInput.disabled = false;
 
   hideAllMessages();
