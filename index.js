@@ -9,7 +9,9 @@ const numberOfGuessesMessage = document.getElementById('number-of-guesses');
 const correctMessage = document.getElementById('correct');
 
 let targetNumber;
+
 let attempts = 0;
+
 const maxNumberOfAttempts = 5;
 
 // Returns a random number from min (inclusive) to max (exclusive)
@@ -27,8 +29,11 @@ function checkGuess() {
   const guess = parseInt(guessInput.value, 10);
 
   if (isNaN(guess) || guess < 1 || guess > 99) {
+
     alert("Please enter a valid number between 1 and 99."); // guesser must input a valid value 
+
     guessInput.value = "";
+
     return; 
   }
 
@@ -37,19 +42,26 @@ function checkGuess() {
   hideAllMessages();
 
   if (guess === targetNumber) {
+
     numberOfGuessesMessage.style.display = '';
+
     numberOfGuessesMessage.innerHTML = `You made ${attempts} guesses`;
 
     correctMessage.style.display = '';
 
     submitButton.disabled = true;
+
     guessInput.disabled = true;
   }
 
   if (guess !== targetNumber) {
+
     if (guess < targetNumber) {
+
       tooLowMessage.style.display = '';
+
     } else {
+
       tooHighMessage.style.display = ''; // tooLowMessage was duplicated
     }
 
@@ -60,8 +72,11 @@ function checkGuess() {
   }
 
   if (attempts === maxNumberOfAttempts) { // the operator = had 4 ==== instead of 3 ===
+
     submitButton.disabled = true;
+
     guessInput.disabled = true;
+
   }
 
   guessInput.value = '';
@@ -70,14 +85,19 @@ function checkGuess() {
 }
 
 function hideAllMessages() {
+
   for (let elementIndex = 0; elementIndex < messages.length; elementIndex++) { // length - 1 is the last valid index cannot be <=
+
     messages[elementIndex].style.display = 'none';
   }
 }
 
 function setup() { // misspelled reserved word function
+
   // Get random number
+
   targetNumber = getRandomNumber(1, 100);
+
   console.log(`target number: ${targetNumber}`);
 
   // Reset number of attempts
@@ -85,14 +105,17 @@ function setup() { // misspelled reserved word function
 
   // Enable the input and submit button
   submitButton.disabled = false;
+
   guessInput.disabled = false;
 
   hideAllMessages();
+
   resetButton.style.display = 'none';
 
 }
 
 submitButton.addEventListener('click', checkGuess);
+
 resetButton.addEventListener('click', setup);
 
 
