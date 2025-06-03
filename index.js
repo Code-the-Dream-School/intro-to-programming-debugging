@@ -69,7 +69,7 @@ function checkGuess() {
 
 // Hides messages when guess attempts is 0 
 function hideAllMessages() {
-  for (let elementIndex = 0; elementIndex <= maxNumberOfAttempts; elementIndex++) {
+  for (let elementIndex = 0; elementIndex < maxNumberOfAttempts; elementIndex++) {
 
     // TODO: Type error msg in console. Find out what it means b/c it doesn't seem to be interfering at a surface level
     messages[elementIndex].style.display = 'none';
@@ -78,8 +78,8 @@ function hideAllMessages() {
 
 // Reset number of attempts function. Alernatively,at value initialization, const can be changed to let 
 function resetAttempts() {
-  let maxNumberOfAttemptsReset = maxNumberOfAttempts;
-  return maxNumberOfAttemptsReset = 0;
+
+  return attempts = 0;
 }
 
 function setup() {
