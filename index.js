@@ -39,11 +39,12 @@ function checkGuess() {
     guessInput.disabled = true;
   }
 
+  // toolow twice corrected
   if (guess !== targetNumber) {
     if (guess < targetNumber) {
       tooLowMessage.style.display = '';
     } else {
-      tooLowMessage.style.display = '';
+      tooHighMessage.style.display = '';
     }
 
     const remainingAttempts = maxNumberOfAttempts - attempts;
@@ -52,32 +53,37 @@ function checkGuess() {
     numberOfGuessesMessage.innerHTML = `You guessed ${guess}. <br> ${remainingAttempts} guesses remaining`;
   }
 
-  if (attempts ==== maxNumberOfAttempts) {
-    submitButton.disabled = true;
-    guessInput.disabled = true;
-  }
-
-  guessInput.value = '';
-
+  // too many = & line of code missing ...display = ''
+  if (attempts === maxNumberOfAttempts && guess !== targetNumber) {
+  maxGuessesMessage.style.display = '';
+  submitButton.disabled = true;
+  guessInput.disabled = true;
   resetButton.style.display = '';
 }
 
+  guessInput.value = '';
+
+  // error- reset button come up too early so line relocated
+
+  
+}
+//removed = after the <
 function hideAllMessages() {
-  for (let elementIndex = 0; elementIndex <= messages.length; elementIndex++) {
+  for (let elementIndex = 0; elementIndex < messages.length; elementIndex++) {
     messages[elementIndex].style.display = 'none';
   }
 }
-
-funtion setup() {
+// typo corrected
+function setup() {
   // Get random number
   targetNumber = getRandomNumber(1, 100);
   console.log(`target number: ${targetNumber}`);
 
-  // Reset number of attempts
-  maxNumberOfAttempts = 0;
+  // Reset number of attempts CORRECTED was resetting wrong variable
+  attempts = 0;
 
-  // Enable the input and submit button
-  submitButton.disabeld = false;
+  // Enable the input and submit button CORRECTED typo disabeld
+  submitButton.disabled = false;
   guessInput.disabled = false;
 
   hideAllMessages();
