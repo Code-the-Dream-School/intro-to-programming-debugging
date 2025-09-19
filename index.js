@@ -75,6 +75,7 @@ function setup() { /* funtion js.71 */
 
   // Reset number of attempts
   /*maxNumberOfAttempts = 0;*/ /* deleted */
+  attempts = 0; /* added */
 
   // Enable the input and submit button
   submitButton.disabled = false; /* disabeld is disabled */
