@@ -39,7 +39,7 @@ function checkGuess() {
     guessInput.disabled = true;
   }
 
-  if (guess !== targetNumber) {
+  if (guess !== targetNumber) { //  && Number.isInteger(guess) ?
     if (guess < targetNumber) {
       tooLowMessage.style.display = '';
     } else {
