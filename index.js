@@ -10,7 +10,7 @@ const correctMessage = document.getElementById('correct');
 
 let targetNumber;
 let attempts = 0;
-let maxNumberOfAttempts = 5; /* const */
+const maxNumberOfAttempts = 5; /* const */
 
 // Returns a random number from min (inclusive) to max (exclusive)
 // Usage:
@@ -74,11 +74,12 @@ function setup() { /* funtion js.71 */
   console.log(`target number: ${targetNumber}`);
 
   // Reset number of attempts
-  maxNumberOfAttempts = 0;
+  /*maxNumberOfAttempts = 0;*/ /* deleted */
 
   // Enable the input and submit button
   submitButton.disabeld = false;
   guessInput.disabled = false;
+  
 
   hideAllMessages();
   resetButton.style.display = 'none';
@@ -89,3 +90,11 @@ resetButton.addEventListener('click', setup);
 
 setup();
 
+/*
+
+ If the guessed number is not the same AND all 5 tries have been used, then:
+
+ The input field and "Submit Guess" button should be disabled - not disabled
+ The message should say "0 guesses remaining"
+
+*/
