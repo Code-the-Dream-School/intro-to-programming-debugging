@@ -63,7 +63,7 @@ function checkGuess() {
 }
 
 function hideAllMessages() {
-  for (let elementIndex = 0; elementIndex <= messages.length; elementIndex++) {
+  for (let elementIndex = 0; elementIndex < messages.length; elementIndex++) { /* <=, deleted = */
     messages[elementIndex].style.display = 'none';
   }
 }
