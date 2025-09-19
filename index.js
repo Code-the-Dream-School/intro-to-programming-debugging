@@ -77,7 +77,7 @@ function setup() { /* funtion js.71 */
   /*maxNumberOfAttempts = 0;*/ /* deleted */
 
   // Enable the input and submit button
-  submitButton.disabeld = true;
+  submitButton.disabled = false; /* disabeld is disabled */
   guessInput.disabled = false;
   
 
@@ -88,7 +88,7 @@ function setup() { /* funtion js.71 */
 submitButton.addEventListener('click', checkGuess);
 resetButton.addEventListener('click', setup);
 
-/*setup();*/
+setup();
 
 /*
 
