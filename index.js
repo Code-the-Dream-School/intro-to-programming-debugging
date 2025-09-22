@@ -25,6 +25,7 @@ function getRandomNumber(min, max) {
 function checkGuess() {
   // Get value from guess input element
   const guess = parseInt(guessInput.value, 10);
+  
   attempts = attempts + 1;
 
   hideAllMessages();
@@ -39,7 +40,7 @@ function checkGuess() {
     guessInput.disabled = true;
   }
 
-  if (guess !== targetNumber) { //  && Number.isInteger(guess) ?
+  if (guess !== targetNumber) {
     if (guess < targetNumber) {
       tooLowMessage.style.display = '';
     } else {
@@ -47,11 +48,11 @@ function checkGuess() {
     }
 
     const remainingAttempts = maxNumberOfAttempts - attempts;
-
+    console.log("remainingAttempts", remainingAttempts); /** */
     numberOfGuessesMessage.style.display = '';
     numberOfGuessesMessage.innerHTML = `You guessed ${guess}. <br> ${remainingAttempts} guesses remaining`;
   }
-
+  
   if (attempts === maxNumberOfAttempts) { /* ==== js.55 */
     submitButton.disabled = true;
     guessInput.disabled = true;
