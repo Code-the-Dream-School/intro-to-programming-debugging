@@ -9,27 +9,41 @@
   </head>
   <body>
     <main>
+      <!-- Title and short description  -->
       <h1>Guessing Game</h1>
       <p>
         I'm thinking of a number from 1 to 99! Can you guess it in 5 tries or
         less?
       </p>
+
+      <!-- Input -->
       <div>
         <input type="number" id="guess" min="1" max="99" />
         <button id="submit">Submit Guess</button>
       </div>
       <div>
+        <!-- Shown to display the number of guesses -->
         <p class="message" id="number-of-guesses"></p>
+
+        <!-- Shown when the guess is high -->
         <p class="message" id="too-high">You guessed too high. Try again.</p>
+
+        <!-- Shown when the guess is low -->
         <p class="message" id="too-low">You guessed too low. Try again.</p>
+
+        <!-- Shown when the player reaches the maximum number of guesses -->
         <p class="message" id="max-guesses">
           You reached the max number of guesses
         </p>
+
+        <!-- Shown when the player guesses the correct number -->
         <p class="message" id="correct">
           Congratulations, You guessed correctly! <br />
           Would you like to play again?
         </p>
       </div>
+
+      <!-- Reset button -->
       <button id="reset">Reset</button>
     </main>
     <script src="index.js"></script>
