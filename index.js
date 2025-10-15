@@ -29,12 +29,12 @@ function hideAllMessages() {
 }
 
 function checkGuess() {
-  // Get value from guess input element
+  //Get value from guess input element
   const guess = parseInt(guessInput.value, 10);
 
   attempts = attempts + 1;
   hideAllMessages();
-
+  //the user should not be able to submit a guessed number less than 1 or greater than 99.
   if (guess < 1 || guess > 99) {
     InvalidNumberMessage.style.display = "";
     submitButton.disabled = true;
