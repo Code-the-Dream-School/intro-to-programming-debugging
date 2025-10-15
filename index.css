@@ -10,6 +10,12 @@ main {
   width: 5em;
 }
 
+/* CSS below didnt hide messages by deafault */
 #reset {
   margin: 20px;
+  display: none;
+}
+
+.message {
+  display: none;
 }
