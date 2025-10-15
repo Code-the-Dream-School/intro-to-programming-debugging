@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+  <!-- Document head - metadata and external resources -->
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -9,15 +10,20 @@
   </head>
   <body>
     <main>
+      <!-- Game title and instructions -->
       <h1>Guessing Game</h1>
       <p>
         I'm thinking of a number from 1 to 99! Can you guess it in 5 tries or
         less?
       </p>
+      
+      <!-- User input section - number input and submit button -->
       <div>
         <input type="number" id="guess" min="1" max="99" />
         <button id="submit">Submit Guess</button>
       </div>
+      
+      <!-- Feedback messages section - displays game status and hints -->
       <div>
         <p class="message" id="number-of-guesses"></p>
         <p class="message" id="too-high">You guessed too high. Try again.</p>
@@ -30,8 +36,12 @@
           Would you like to play again?
         </p>
       </div>
+      
+      <!-- Reset button - restarts the game -->
       <button id="reset">Reset</button>
     </main>
+    
+    <!-- JavaScript file - game logic -->
     <script src="index.js"></script>
   </body>
 </html>
