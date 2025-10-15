@@ -19,11 +19,20 @@
         <button id="submit">Submit Guess</button>
       </div>
       <div>
+        <style>
+          .message {
+            display: none;
+          }
+          <!-- .message.show {
+            display: block;
+          } -->
+        </style>
         <p class="message" id="number-of-guesses"></p>
         <p class="message" id="too-high">You guessed too high. Try again.</p>
         <p class="message" id="too-low">You guessed too low. Try again.</p>
         <p class="message" id="max-guesses">
-          You reached the max number of guesses
+          Sorry, you've used all your guesses. The number was
+          <span id="target-number"></span>.
         </p>
         <p class="message" id="correct">
           Congratulations, You guessed correctly! <br />
