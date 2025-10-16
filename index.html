@@ -15,22 +15,23 @@
         less?
       </p>
       <div>
-        <input type="number" id="guess" min="1" max="99" />
-        <button id="submit">Submit Guess</button>
+        <input type="number" id="guess" min="1" max="99" maxlength="2" />
+        <button type="submit" id="submit">Submit Guess</button>
       </div>
-      <div>
+      <div></div>
         <p class="message" id="number-of-guesses"></p>
         <p class="message" id="too-high">You guessed too high. Try again.</p>
         <p class="message" id="too-low">You guessed too low. Try again.</p>
         <p class="message" id="max-guesses">
           You reached the max number of guesses
         </p>
+        <p class="message" id="validation">Please, choose the number from 1 to 99!</p>
         <p class="message" id="correct">
           Congratulations, You guessed correctly! <br />
           Would you like to play again?
         </p>
       </div>
-      <button id="reset">Reset</button>
+      <button type="button" id="reset">Reset</button>
     </main>
     <script src="index.js"></script>
   </body>
