@@ -10,7 +10,7 @@ const correctMessage = document.getElementById('correct');
 
 let targetNumber;
 let attempts = 0;
-const maxNumberOfAttempts = 5;
+let maxNumberOfAttempts = 5; // Bug 7 const instead of let
 
 // Returns a random number from min (inclusive) to max (exclusive)
 // Usage:
@@ -22,14 +22,16 @@ function getRandomNumber(min, max) {
   return Math.floor(Math.random() * (max - min)) + min;
 }
 
-function checkGuess() {
+function checkGuess() { // Bug function spell wrong
+   
   // Get value from guess input element
   const guess = parseInt(guessInput.value, 10);
   attempts = attempts + 1;
 
   hideAllMessages();
 
-  if (guess === targetNumber) {
+  if (guess === targetNumber) { //Bug 1 too many equal sign 
+    
     numberOfGuessesMessage.style.display = '';
     numberOfGuessesMessage.innerHTML = `You made ${attempts} guesses`;
 
@@ -37,47 +39,48 @@ function checkGuess() {
 
     submitButton.disabled = true;
     guessInput.disabled = true;
-  }
-
-  if (guess !== targetNumber) {
-    if (guess < targetNumber) {
+    guessInput.value = '';             //Bug 2 move this code into the if statement to clear the input out after attempt
+    resetButton.style.display = '';    //Bug 3 move this code into the if statement to have the reset button appear to start over
+  } else // Bug change from if to else
+    
+    if (guess < targetNumber) {        
       tooLowMessage.style.display = '';
     } else {
-      tooLowMessage.style.display = '';
+      tooHighMessage.style.display = '';
     }
-
+    
     const remainingAttempts = maxNumberOfAttempts - attempts;
 
     numberOfGuessesMessage.style.display = '';
     numberOfGuessesMessage.innerHTML = `You guessed ${guess}. <br> ${remainingAttempts} guesses remaining`;
-  }
 
-  if (attempts ==== maxNumberOfAttempts) {
-    submitButton.disabled = true;
+  if (attempts === maxNumberOfAttempts) {
+    submitButton.disabled = true;   //Bug 4 wrong disable spelling
     guessInput.disabled = true;
+    guessInput.value = '';         //Bug 5 move this code into the if statement to clear the input out after attempt
+    resetButton.style.display = '';//Bug 6 move this code into the if statement to have the reset button appear to start over
   }
-
-  guessInput.value = '';
-
-  resetButton.style.display = '';
 }
 
+//console.log(messages)
 function hideAllMessages() {
-  for (let elementIndex = 0; elementIndex <= messages.length; elementIndex++) {
+  for (let elementIndex = 0; elementIndex < messages.length; elementIndex++) {
     messages[elementIndex].style.display = 'none';
+    
   }
 }
 
-funtion setup() {
+function setup() {
   // Get random number
   targetNumber = getRandomNumber(1, 100);
   console.log(`target number: ${targetNumber}`);
 
   // Reset number of attempts
-  maxNumberOfAttempts = 0;
+  //maxNumberOfAttempts = 0;
+  attempts = 0;
 
   // Enable the input and submit button
-  submitButton.disabeld = false;
+  submitButton.disabled = false; 
   guessInput.disabled = false;
 
   hideAllMessages();
