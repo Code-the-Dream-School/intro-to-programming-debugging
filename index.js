@@ -8,6 +8,11 @@ const maxGuessesMessage = document.getElementById('max-guesses');
 const numberOfGuessesMessage = document.getElementById('number-of-guesses');
 const correctMessage = document.getElementById('correct');
 
+const negativeNum = document.getElementById('negative-num');
+const more_Than99 = document.getElementById('morethan99');
+
+
+
 let targetNumber;
 let attempts = 0;
 const maxNumberOfAttempts = 5;
@@ -18,6 +23,10 @@ const maxNumberOfAttempts = 5;
 // <- 32
 // > getRandomNumber(1, 50)
 // <- 11
+
+resetButton.style.display = 'none';
+
+
 function getRandomNumber(min, max) {
   return Math.floor(Math.random() * (max - min)) + min;
 }
@@ -25,34 +34,85 @@ function getRandomNumber(min, max) {
 function checkGuess() {
   // Get value from guess input element
   const guess = parseInt(guessInput.value, 10);
+  if (guess <= -1) {
+    negativeNum.style.display = ""
+    return
+  }
+
+  if (guess >= 100) {
+    more_Than99.style.display = ""
+    return
+  }
+
+
+
+
   attempts = attempts + 1;
 
-  hideAllMessages();
+  //hideAllMessages();
+
+
+
 
   if (guess === targetNumber) {
     numberOfGuessesMessage.style.display = '';
     numberOfGuessesMessage.innerHTML = `You made ${attempts} guesses`;
 
     correctMessage.style.display = '';
+    //Too low and high messages needed to be hidden 
+    tooLowMessage.style.display = 'none';
+    tooHighMessage.style.display = 'none';
+    negativeNum.style.display = "none"
+    more_Than99.style.display = "none"
 
     submitButton.disabled = true;
     guessInput.disabled = true;
   }
 
   if (guess !== targetNumber) {
+
+
+
+
     if (guess < targetNumber) {
       tooLowMessage.style.display = '';
+      tooHighMessage.style.display = 'none';
+      negativeNum.style.display = "none"
+      more_Than99.style.display = "none"
+
+
+
     } else {
-      tooLowMessage.style.display = '';
+      ///4th mistake this needed to be tooHighMessage not tooLowMessage///
+      tooHighMessage.style.display = '';
+      tooLowMessage.style.display = 'none';
     }
+
+
+
+
 
     const remainingAttempts = maxNumberOfAttempts - attempts;
 
     numberOfGuessesMessage.style.display = '';
+
     numberOfGuessesMessage.innerHTML = `You guessed ${guess}. <br> ${remainingAttempts} guesses remaining`;
+    resetButton.style.display = 'none';
+
+    
+    if (attempts === 4) {
+      numberOfGuessesMessage.innerHTML = `You guessed ${guess}. <br> ${remainingAttempts} guess remaining`;
+      return
+    }
+
+
   }
 
-  if (attempts ==== maxNumberOfAttempts) {
+
+
+
+  //1st mistake, 4 equal signs //
+  if (attempts === maxNumberOfAttempts) {
     submitButton.disabled = true;
     guessInput.disabled = true;
   }
@@ -60,24 +120,29 @@ function checkGuess() {
   guessInput.value = '';
 
   resetButton.style.display = '';
+  negativeNum.style.display = "none"
+  more_Than99.style.display = "none"
 }
 
 function hideAllMessages() {
-  for (let elementIndex = 0; elementIndex <= messages.length; elementIndex++) {
+  for (let elementIndex = 0; elementIndex < messages.length; elementIndex++) {
     messages[elementIndex].style.display = 'none';
   }
 }
+//2nd mistake function is missing a c//
 
-funtion setup() {
+function setup() {
   // Get random number
   targetNumber = getRandomNumber(1, 100);
   console.log(`target number: ${targetNumber}`);
 
   // Reset number of attempts
-  maxNumberOfAttempts = 0;
+  /// 5th ERROR The variable here needed to be attempts not maxNumberofAttempts//
+  attempts = 0;
 
   // Enable the input and submit button
-  submitButton.disabeld = false;
+  ///3rd mistake submitButton disabled has a spelling mistake//
+  submitButton.disabled = false;
   guessInput.disabled = false;
 
   hideAllMessages();
