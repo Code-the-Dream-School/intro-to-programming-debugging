@@ -84,3 +84,4 @@ Now let's make sure that lesson branch will be reviewed.
 ### What next?
 If you found all 8 bugs and completed all the optional stretch goals, congratulations!
 If you did not find all bugs (or did but haven't attempted any stretch goals) continue work on this next week to try and find all 8 bugs at minimum.
+//forcing commit
