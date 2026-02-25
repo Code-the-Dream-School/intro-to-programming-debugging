@@ -58,7 +58,7 @@ form.addEventListener("submit", function (event) {
     return;
   }
 
-  // If out of guesses
+  // If out of guesses //
   if (guessesRemaining === 0) {
     resultMessage.textContent = "Game Over!";
     endGame();
