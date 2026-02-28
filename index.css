@@ -6,8 +6,43 @@ main {
   margin: auto;
 }
 
+button {
+  margin: 0 auto;
+  display: block;
+  background-color: rgb(178, 11, 11);
+  color: white;
+  padding: 1em 2em;
+  transition: 0.3s background-color;
+  border-radius: 8px;
+}
+
+button:hover {
+  cursor: pointer;
+  background-color: rgba(178, 11, 11, 0.521);
+}
+
+button:disabled {
+  background-color: gray;
+}
+
+
+
+input {
+  display: block;
+  margin: 1em auto;
+}
+
 #guess {
   width: 5em;
+}
+
+#guess.invalid {
+  border: 1px solid red;
+}
+
+#guess:focus {
+  border: 1px solid black;
+  outline: 1px solid black;
 }
 
 #reset {
