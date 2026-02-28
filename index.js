@@ -23,15 +23,26 @@ function getRandomNumber(min, max) {
 }
 
 function checkGuess() {
-  // Get value from guess input element
+  // Gets value from guess input element
   const guess = parseInt(guessInput.value, 10);
+  if(guess < 1 || guess > 99 || !guess) {
+    guessInput.classList.add("invalid");
+    return;
+  }
+  guessInput.classList.remove("invalid");
+  console.log(guess);
+
+  // Increments the number of attempts
   attempts = attempts + 1;
 
+  // Initializes the hideALlMessages
   hideAllMessages();
 
+  // Checks to see if guess === targetNumber
   if (guess === targetNumber) {
     numberOfGuessesMessage.style.display = '';
     numberOfGuessesMessage.innerHTML = `You made ${attempts} guesses`;
+
 
     correctMessage.style.display = '';
 
@@ -43,16 +54,18 @@ function checkGuess() {
     if (guess < targetNumber) {
       tooLowMessage.style.display = '';
     } else {
-      tooLowMessage.style.display = '';
+      tooHighMessage.style.display = '';
     }
 
     const remainingAttempts = maxNumberOfAttempts - attempts;
 
     numberOfGuessesMessage.style.display = '';
-    numberOfGuessesMessage.innerHTML = `You guessed ${guess}. <br> ${remainingAttempts} guesses remaining`;
+    numberOfGuessesMessage.innerHTML = remainingAttempts !== 1 ?
+    `You guessed ${guess}. <br> ${remainingAttempts} guesses remaining` :
+    `You guessed ${guess}. <br> ${remainingAttempts} guess remaining`; 
   }
 
-  if (attempts ==== maxNumberOfAttempts) {
+  if (attempts === maxNumberOfAttempts) {
     submitButton.disabled = true;
     guessInput.disabled = true;
   }
@@ -62,29 +75,33 @@ function checkGuess() {
   resetButton.style.display = '';
 }
 
+// This function hides the display of all messages with the message className 
 function hideAllMessages() {
-  for (let elementIndex = 0; elementIndex <= messages.length; elementIndex++) {
+  for (let elementIndex = 0; elementIndex < messages.length; elementIndex++) {
     messages[elementIndex].style.display = 'none';
   }
 }
 
-funtion setup() {
+function setup() {
   // Get random number
   targetNumber = getRandomNumber(1, 100);
   console.log(`target number: ${targetNumber}`);
 
   // Reset number of attempts
-  maxNumberOfAttempts = 0;
+  attempts = 0;
 
   // Enable the input and submit button
-  submitButton.disabeld = false;
+  submitButton.disabled = false;
   guessInput.disabled = false;
 
   hideAllMessages();
   resetButton.style.display = 'none';
 }
 
+// Submits button that initializes checkGuess() function
 submitButton.addEventListener('click', checkGuess);
+
+
 resetButton.addEventListener('click', setup);
 
 setup();
