@@ -44,7 +44,7 @@ function checkGuess() {
     guessInput.disabled = true;
   }
 
-  if (guess !== targetNumber) {
+  if (guess !== targetNumber && attempts!==5 && guess!==targetNumber) {
     if (guess < targetNumber) {
       tooLowMessage.style.display = '';
     } else {
@@ -57,7 +57,7 @@ function checkGuess() {
     numberOfGuessesMessage.innerHTML = `You guessed ${guess}. <br> ${remainingAttempts} guesses remaining`;
   }
 
-  if (attempts === maxNumberOfAttempts) {
+  if (attempts === maxNumberOfAttempts && guess!==targetNumber) {
     submitButton.disabled = true;
     guessInput.disabled = true;
     maxGuessesMessage.style.display ='';
