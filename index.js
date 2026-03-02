@@ -33,7 +33,7 @@ function checkGuess() {
   attempts = attempts + 1;
 
   hideAllMessages();
-
+// Congratulatory message for guessing the correct number
   if (guess === targetNumber) {
     numberOfGuessesMessage.style.display = '';
     numberOfGuessesMessage.innerHTML = `You made ${attempts} guesses`;
@@ -43,7 +43,7 @@ function checkGuess() {
     submitButton.disabled = true;
     guessInput.disabled = true;
   }
-
+// Messages for too low and too high guesses
   if (guess !== targetNumber && attempts!==5 && guess!==targetNumber) {
     if (guess < targetNumber) {
       tooLowMessage.style.display = '';
@@ -56,7 +56,7 @@ function checkGuess() {
     numberOfGuessesMessage.style.display = '';
     numberOfGuessesMessage.innerHTML = `You guessed ${guess}. <br> ${remainingAttempts} guesses remaining`;
   }
-
+// Max number of guesses reach message
   if (attempts === maxNumberOfAttempts && guess!==targetNumber) {
     submitButton.disabled = true;
     guessInput.disabled = true;
