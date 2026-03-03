@@ -9,15 +9,18 @@
   </head>
   <body>
     <main>
+      <!-- Page heading -->
       <h1>Guessing Game</h1>
       <p>
         I'm thinking of a number from 1 to 99! Can you guess it in 5 tries or
         less?
       </p>
+      <!-- Game instructions -->
       <div>
         <input type="number" id="guess" min="1" max="99" />
         <button id="submit">Submit Guess</button>
       </div>
+      <!-- Message display section -->
       <div>
         <p class="message" id="number-of-guesses"></p>
         <p class="message" id="too-high">You guessed too high. Try again.</p>
@@ -30,7 +33,7 @@
           Would you like to play again?
         </p>
       </div>
-      <button id="reset">Reset</button>
+      <button id="reset">Reset</button> <!-- Button to restart the game -->
     </main>
     <script src="index.js"></script>
   </body>
