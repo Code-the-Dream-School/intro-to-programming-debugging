@@ -10,7 +10,8 @@ const correctMessage = document.getElementById('correct');
 
 let targetNumber;
 let attempts = 0;
-const maxNumberOfAttempts = 5;
+//const maxNumberOfAttempts = 5; debug - change const to let
+let maxNumberOfAttempts = 5;
 
 // Returns a random number from min (inclusive) to max (exclusive)
 // Usage:
@@ -28,6 +29,15 @@ function checkGuess() {
   attempts = attempts + 1;
 
   hideAllMessages();
+  // debug - include code to validate input
+  
+  if (isNaN(guess) || guess < 1 || guess > 99) {
+    numberOfGuessesMessage.style.display = '';
+    numberOfGuessesMessage.innerHTML = 
+      "Please enter a number between 1 and 99.";
+    guessInput.value = '';
+    return; 
+  }
 
   if (guess === targetNumber) {
     numberOfGuessesMessage.style.display = '';
@@ -43,16 +53,27 @@ function checkGuess() {
     if (guess < targetNumber) {
       tooLowMessage.style.display = '';
     } else {
-      tooLowMessage.style.display = '';
+      tooHighMessage.style.display = ''; // debug - change to the right message
     }
 
     const remainingAttempts = maxNumberOfAttempts - attempts;
 
     numberOfGuessesMessage.style.display = '';
-    numberOfGuessesMessage.innerHTML = `You guessed ${guess}. <br> ${remainingAttempts} guesses remaining`;
+    //numberOfGuessesMessage.innerHTML = `You guessed ${guess}. <br> ${remainingAttempts} guesses remaining`;
+    // debug - Display appropriate message for the guesses remaining.
+    if (remainingAttempts === 0) {
+      numberOfGuessesMessage.innerHTML = 
+        `You guessed ${guess}. <br> Maximum attempts reached`;
+    } else if (remainingAttempts === 1) {
+      numberOfGuessesMessage.innerHTML = 
+        `You guessed ${guess}. <br> 1 guess remaining`;
+    } else {
+      numberOfGuessesMessage.innerHTML = 
+        `You guessed ${guess}. <br> ${remainingAttempts} guesses remaining`;
+    }
   }
-
-  if (attempts ==== maxNumberOfAttempts) {
+// debug - removed the extra equal sign
+  if (attempts === maxNumberOfAttempts) {
     submitButton.disabled = true;
     guessInput.disabled = true;
   }
@@ -61,23 +82,25 @@ function checkGuess() {
 
   resetButton.style.display = '';
 }
+// debug - changed <= to <  in for stt
 
 function hideAllMessages() {
-  for (let elementIndex = 0; elementIndex <= messages.length; elementIndex++) {
+  for (let elementIndex = 0; elementIndex < messages.length; elementIndex++) {
     messages[elementIndex].style.display = 'none';
   }
 }
-
-funtion setup() {
+// debug - function spelling mistake
+function setup() {
   // Get random number
   targetNumber = getRandomNumber(1, 100);
   console.log(`target number: ${targetNumber}`);
 
   // Reset number of attempts
-  maxNumberOfAttempts = 0;
+  maxNumberOfAttempts = 5;
+  attempts = 0 // debug - reset attempts
 
   // Enable the input and submit button
-  submitButton.disabeld = false;
+  submitButton.disabled = false; // debug - fixed spelling error
   guessInput.disabled = false;
 
   hideAllMessages();
