@@ -67,6 +67,7 @@ function checkGuess() {
       }
     }
 
+    
     //checking if number of attemps is equal to max number of attempts.
     if (attempts === maxNumberOfAttempts) {
       submitButton.disabled = true;
