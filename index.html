@@ -1,9 +1,11 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <!-- The viewport meta tag is used to control the layout on mobile browsers. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Link to the external CSS file for styling the page. -->
     <link href="index.css" rel="stylesheet" />
     <title>Number Guesser</title>
   </head>
@@ -15,7 +17,9 @@
         less?
       </p>
       <div>
+        <!-- Input field for the user to enter their guess, with a minimum value of 1 and a maximum value of 99. -->
         <input type="number" id="guess" min="1" max="99" />
+        <!-- Button to submit the user's guess. -->
         <button id="submit">Submit Guess</button>
       </div>
       <div>
@@ -29,9 +33,16 @@
           Congratulations, You guessed correctly! <br />
           Would you like to play again?
         </p>
+        <p class="message" id="less-than-min">
+          Error - Value less than minimum value NOT allowed. Try again.
+        </p>
+        <p class="message" id="greater-than-max">
+          Error - Value greater than maximum value NOT allowed. Try again.
+        </p>
       </div>
       <button id="reset">Reset</button>
     </main>
+    <!- Link to the external JavaScript file that contains the logic for the guessing game. -->
     <script src="index.js"></script>
   </body>
 </html>
