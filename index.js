@@ -44,7 +44,7 @@ function checkGuess() {
     guessInput.disabled = true;
   }
 // Messages for too low and too high guesses
-  if (guess !== targetNumber && attempts!==5 && guess!==targetNumber) {
+  if (guess !== targetNumber &&  attempts!==5 && guess!==targetNumber) {
     if (guess < targetNumber) {
       tooLowMessage.style.display = '';
     } else {
@@ -60,7 +60,12 @@ function checkGuess() {
   if (attempts === maxNumberOfAttempts && guess!==targetNumber) {
     submitButton.disabled = true;
     guessInput.disabled = true;
+    const remainingAttempts = maxNumberOfAttempts - attempts;
+    numberOfGuessesMessage.style.display = '';
+    numberOfGuessesMessage.innerHTML = `${remainingAttempts} guesses remaining`;
     maxGuessesMessage.style.display ='';
+    
+    
   }
 
   guessInput.value = '';
