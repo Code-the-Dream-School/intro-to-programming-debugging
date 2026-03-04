@@ -19,23 +19,40 @@ const maxNumberOfAttempts = 5;
 // > getRandomNumber(1, 50)
 // <- 11
 function getRandomNumber(min, max) {
-  return Math.floor(Math.random() * (max - min)) + min;
-}
+  return Math.floor(Math.random() * (max - min)) + min; // Rounds integer down from random selection into the range of 1 to 99
+} 
 
+// Stretch Goal: Function to validate input and enable/disable button
+function validateInput() {
+  // Enable only if value is a number between 1 and 99
+  const guessValue = parseInt(guessInput.value, 10); 
+  if (!isNaN(guessValue) && guessValue >= 1 && guessValue <= 99) {
+    submitButton.disabled = false; // Clickable
+  } else {
+    submitButton.disabled = true; // Not clickable
+  }
+}
+// Listen for input changes
+guessInput.addEventListener('input', validateInput);
+
+// Checks the user's guess against the target number and updates the game state accordingly
 function checkGuess() {
   // Get value from guess input element
-  const guess = parseInt(guessInput.value, 10);
-  attempts = attempts + 1;
+  const guess = parseInt(guessInput.value, 10); // Convert string into integer
+  attempts = attempts + 1; // Countdown
 
   hideAllMessages();
 
   if (guess === targetNumber) {
     numberOfGuessesMessage.style.display = '';
     numberOfGuessesMessage.innerHTML = `You made ${attempts} guesses`;
+    if (attempts === 1) { // 7. Singular form of guess for 1 attempt
+      numberOfGuessesMessage.innerHTML = `You made ${attempts} guess`;
+    }
 
-    correctMessage.style.display = '';
+    correctMessage.style.display = ''; // Input HTML's element to show text
 
-    submitButton.disabled = true;
+    submitButton.disabled = true; 
     guessInput.disabled = true;
   }
 
@@ -43,16 +60,19 @@ function checkGuess() {
     if (guess < targetNumber) {
       tooLowMessage.style.display = '';
     } else {
-      tooLowMessage.style.display = '';
+      tooHighMessage.style.display = ''; // 6. Origially said tooLowMessage
     }
 
     const remainingAttempts = maxNumberOfAttempts - attempts;
 
     numberOfGuessesMessage.style.display = '';
     numberOfGuessesMessage.innerHTML = `You guessed ${guess}. <br> ${remainingAttempts} guesses remaining`;
+    if (remainingAttempts === 1) { // Stretch goal: singular form of guess
+      numberOfGuessesMessage.innerHTML = `You guessed ${guess}. <br> ${remainingAttempts} guess remaining`;
+    }
   }
 
-  if (attempts ==== maxNumberOfAttempts) {
+  if (attempts === maxNumberOfAttempts) { // 1. Extra = sign too many
     submitButton.disabled = true;
     guessInput.disabled = true;
   }
@@ -62,23 +82,25 @@ function checkGuess() {
   resetButton.style.display = '';
 }
 
+// Hides all messages
 function hideAllMessages() {
-  for (let elementIndex = 0; elementIndex <= messages.length; elementIndex++) {
+  for (let elementIndex = 0; elementIndex < messages.length; elementIndex++) { // 5. Deleted = sign and changed <= to <
     messages[elementIndex].style.display = 'none';
   }
 }
 
-funtion setup() {
+// Reinitializes the game state for a new game
+function setup() { // 2. Missing letter c
   // Get random number
   targetNumber = getRandomNumber(1, 100);
   console.log(`target number: ${targetNumber}`);
 
   // Reset number of attempts
-  maxNumberOfAttempts = 0;
+  attempts = 0; // 3. Replaced maxNumberOfAttempts
 
   // Enable the input and submit button
-  submitButton.disabeld = false;
-  guessInput.disabled = false;
+  submitButton.disabled = false; // 4. Misspelled disabeld
+  guessInput.disabled = false; 
 
   hideAllMessages();
   resetButton.style.display = 'none';
