@@ -10,7 +10,7 @@ const correctMessage = document.getElementById('correct');
 
 let targetNumber;
 let attempts = 0;
-const maxNumberOfAttempts = 5;
+let maxNumberOfAttempts = 5; // ✅ fixed const to let
 
 // Returns a random number from min (inclusive) to max (exclusive)
 // Usage:
@@ -43,7 +43,7 @@ function checkGuess() {
     if (guess < targetNumber) {
       tooLowMessage.style.display = '';
     } else {
-      tooLowMessage.style.display = '';
+      tooHighMessage.style.display = ''; // ✅ fixed typo in variable name
     }
 
     const remainingAttempts = maxNumberOfAttempts - attempts;
@@ -52,9 +52,10 @@ function checkGuess() {
     numberOfGuessesMessage.innerHTML = `You guessed ${guess}. <br> ${remainingAttempts} guesses remaining`;
   }
 
-  if (attempts ==== maxNumberOfAttempts) {
+  if (attempts === maxNumberOfAttempts) { // ✅ fixed typo in variable name
     submitButton.disabled = true;
     guessInput.disabled = true;
+    maxGuessesMessage.style.display = ''; // ✅ added missing line to show max guesses message
   }
 
   guessInput.value = '';
@@ -63,21 +64,21 @@ function checkGuess() {
 }
 
 function hideAllMessages() {
-  for (let elementIndex = 0; elementIndex <= messages.length; elementIndex++) {
+  for (let elementIndex = 0; elementIndex < messages.length; elementIndex++) { // ✅ < instead of <=
     messages[elementIndex].style.display = 'none';
   }
 }
 
-funtion setup() {
+function setup() { // ✅ fixed typo in function name
   // Get random number
   targetNumber = getRandomNumber(1, 100);
   console.log(`target number: ${targetNumber}`);
 
   // Reset number of attempts
-  maxNumberOfAttempts = 0;
+  attempts = 0; // ✅ Reset max number of attempts
 
   // Enable the input and submit button
-  submitButton.disabeld = false;
+  submitButton.disabled = false; // ✅ fixed typo in variable name
   guessInput.disabled = false;
 
   hideAllMessages();
