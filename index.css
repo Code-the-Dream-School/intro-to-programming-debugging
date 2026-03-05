@@ -10,6 +10,18 @@ main {
   width: 5em;
 }
 
+#guess.input-error {
+  border: 1px solid #be4848;
+  box-shadow: 0 0 6px 2px rgba(255, 0, 0, 0.6);
+  outline: none;
+}
+
+#input-error {
+  color: #be4848;
+  margin: 4px 0 0;
+  font-size: 0.9em;
+}
+
 #reset {
   margin: 20px;
 }
