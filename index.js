@@ -10,7 +10,7 @@ const correctMessage = document.getElementById('correct');
 
 let targetNumber;
 let attempts = 0;
-/* Bug 3 - Changed the variable to let because const cannot be reassigned*/
+
 const maxNumberOfAttempts = 5;
 
 // Returns a random number from min (inclusive) to max (exclusive)
@@ -76,6 +76,7 @@ function setup() {
   console.log(`target number: ${targetNumber}`);
 
   // Reset number of attempts
+  /*Bug 3 - changed maxNumberOfAttempts  to attempts */
   attempts = 0;
 
   // Enable the input and submit button
