@@ -42,7 +42,7 @@ function checkGuess() {
     return;
   }
 
-  if (guess !== targetNumber) {
+  if (guess !== targetNumber && attempts < maxNumberOfAttempts) {
     if (guess < targetNumber) {
       tooLowMessage.style.display = '';
     } else {
